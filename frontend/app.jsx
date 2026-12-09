@@ -12,7 +12,7 @@ const MAROON_FALLBACK_SVG =
       <rect width="600" height="400" fill="#7B1E1E"/>
       <circle cx="300" cy="175" r="64" fill="none" stroke="#F2A900" stroke-width="5"/>
       <path d="M265 175h70M300 140v70" stroke="#F2A900" stroke-width="4" stroke-linecap="round"/>
-      <text x="300" y="280" text-anchor="middle" fill="#FFF8EC" font-family="Poppins, sans-serif" font-size="26" font-weight="700">VK Enterprises</text>
+      <text x="300" y="280" text-anchor="middle" fill="#FFF8EC" font-family="Poppins, sans-serif" font-size="26" font-weight="700">VK CONSULTANCY</text>
       <text x="300" y="312" text-anchor="middle" fill="#F2A900" font-family="Poppins, sans-serif" font-size="16">Verified Pre-Owned Vehicle</text>
     </svg>`
   );
@@ -113,7 +113,7 @@ const TEXT = {
       submitting: "அனுப்பப்படுகிறது...",
       thanksTitle: "நன்றி! உங்கள் விவரம் பெறப்பட்டது",
       thanksBody:
-        "எங்கள் VK Enterprises குழுவினர் விரைவில் உங்கள் வாகனத்திற்கு சிறந்த விலையுடன் தொடர்பு கொள்வார்கள்.",
+        "எங்கள் VK CONSULTANCY குழுவினர் விரைவில் உங்கள் வாகனத்திற்கு சிறந்த விலையுடன் தொடர்பு கொள்வார்கள்.",
       close: "சரி",
       stepsTitle: "வாகனம் விற்பது எப்படி? (3 எளிய படிகள்)",
       steps: [
@@ -123,10 +123,10 @@ const TEXT = {
       ],
     },
     about: {
-      titleTa: "VK Enterprises பற்றி & எங்கள் சேவைகள்",
-      titleEn: "About VK Enterprises & Our Services",
+      titleTa: "VK CONSULTANCY பற்றி & எங்கள் சேவைகள்",
+      titleEn: "About VK CONSULTANCY & Our Services",
       story:
-        "விக்னேஷ் குமார் (Vignesh Kumar) தலைமையில் தொடங்கப்பட்ட VK Enterprises, தமிழ்நாடு முழுவதும் உள்ள குடும்பங்கள், மாணவர்கள், பணியாளர்கள் மற்றும் சிறு வியாபாரிகளுக்கு 100% நம்பகமான பழைய இருசக்கர மற்றும் நான்கு சக்கர வாகனங்களை வழங்கி வருகிறது.",
+        "விக்னேஷ் குமார் (Vignesh Kumar) தலைமையில் தொடங்கப்பட்ட VK CONSULTANCY, தமிழ்நாடு முழுவதும் உள்ள குடும்பங்கள், மாணவர்கள், பணியாளர்கள் மற்றும் சிறு வியாபாரிகளுக்கு 100% நம்பகமான பழைய இருசக்கர மற்றும் நான்கு சக்கர வாகனங்களை வழங்கி வருகிறது.",
       mission:
         "எங்கள் நோக்கம்: நியாயமான விலை, தெளிவான ஆவண சரிபார்ப்பு, மற்றும் மறைமுக கட்டணங்கள் இல்லாத வெளிப்படையான சேவை.",
       counters: [
@@ -244,7 +244,7 @@ const TEXT = {
       submitting: "Submitting...",
       thanksTitle: "Thank You! Request Received",
       thanksBody:
-        "Founder Vignesh Kumar and the VK Enterprises team will contact you shortly with a free valuation.",
+        "Founder Vignesh Kumar and the VK CONSULTANCY team will contact you shortly with a free valuation.",
       close: "Done",
       stepsTitle: "How Selling Works (3 Simple Steps)",
       steps: [
@@ -254,10 +254,10 @@ const TEXT = {
       ],
     },
     about: {
-      titleTa: "VK Enterprises பற்றி & எங்கள் சேவைகள்",
-      titleEn: "About VK Enterprises & Services",
+      titleTa: "VK CONSULTANCY பற்றி & எங்கள் சேவைகள்",
+      titleEn: "About VK CONSULTANCY & Services",
       story:
-        "Led by founder Vignesh Kumar, VK Enterprises helps families, students, working professionals, and small business owners across Tamil Nadu buy and sell inspected second-hand bikes, scooters, cars, and commercial vehicles with complete peace of mind.",
+        "Led by founder Vignesh Kumar, VK CONSULTANCY helps families, students, working professionals, and small business owners across Tamil Nadu buy and sell inspected second-hand bikes, scooters, cars, and commercial vehicles with complete peace of mind.",
       mission:
         "Our mission is simple: transparent pricing in ₹, 100% verified paperwork, and honest guidance for every buyer and seller.",
       counters: [
@@ -292,7 +292,7 @@ const TEXT = {
     },
     contact: {
       titleTa: "தொடர்பு கொள்ள",
-      titleEn: "Contact VK Enterprises",
+      titleEn: "Contact VK CONSULTANCY",
       name: "Your Name",
       phone: "Phone Number",
       email: "Email Address",
@@ -399,7 +399,7 @@ function SectionHeading({ ta, en, as = "h2" }) {
 function VehicleCard({ v, t }) {
   const isSold = v.status === "sold";
   const waMsg = encodeURIComponent(
-    `Vanakkam VK Enterprises! I am interested in ${v.name} (${v.year}) listed at ${formatINR(v.price)}.`
+    `Vanakkam VK CONSULTANCY! I am interested in ${v.name} (${v.year}) listed at ${formatINR(v.price)}.`
   );
   return (
     <article className="card-vk overflow-hidden flex flex-col">
@@ -816,11 +816,10 @@ function VehiclesPage({ t, initialFilters }) {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveType(tab.key)}
-              className={`px-4 py-2 rounded-full font-semibold text-sm md:text-base transition ${
-                active
+              className={`px-4 py-2 rounded-full font-semibold text-sm md:text-base transition ${active
                   ? "bg-[#7B1E1E] text-white shadow"
                   : "bg-white text-[#222222] border border-[#7B1E1E]/20 hover:bg-[#F2A900] hover:text-[#222222]"
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -1160,7 +1159,7 @@ function AboutServicesPage({ t, navigate }) {
             <div className="overflow-hidden rounded-[16px] h-64 md:h-80 bg-[#7B1E1E]">
               <img
                 src={ABOUT_IMAGE_URL}
-                alt="VK Enterprises inspected vehicles"
+                alt="VK CONSULTANCY inspected vehicles"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = MAROON_FALLBACK_SVG;
@@ -1416,7 +1415,7 @@ function ContactPage({ t }) {
 
         <div className="space-y-5">
           <div className="card-vk p-6 space-y-3">
-            <h2 className="text-xl font-bold text-[#7B1E1E]">VK Enterprises</h2>
+            <h2 className="text-xl font-bold text-[#7B1E1E]">VK CONSULTANCY</h2>
             <p><strong>{t.contact.founderLabel}:</strong> Vignesh Kumar</p>
             <p>
               <strong>Phone / WhatsApp:</strong>{" "}
@@ -1445,7 +1444,7 @@ function ContactPage({ t }) {
 
           <div className="card-vk overflow-hidden h-64">
             <iframe
-              title="VK Enterprises Tamil Nadu Map"
+              title="VK CONSULTANCY Tamil Nadu Map"
               src="https://maps.google.com/maps?q=Tamil%20Nadu,%20India&t=&z=7&ie=UTF8&iwloc=&output=embed"
               className="w-full h-full border-0"
               loading="lazy"
@@ -1472,12 +1471,12 @@ function PublicLayout({ route, navigate }) {
 
   useEffect(() => {
     const titles = {
-      "/": "VK Enterprises - Buy and Sell Second Hand Bikes and Cars in Tamil Nadu",
-      "/vehicles": "Buy Vehicles | VK Enterprises Tamil Nadu",
-      "/sell": "Sell Your Vehicle | VK Enterprises Tamil Nadu",
-      "/about": "About & Services | VK Enterprises Tamil Nadu",
-      "/faq": "FAQ | VK Enterprises Tamil Nadu",
-      "/contact": "Contact Us | VK Enterprises Tamil Nadu",
+      "/": "VK CONSULTANCY - Buy and Sell Second Hand Bikes and Cars in Tamil Nadu",
+      "/vehicles": "Buy Vehicles | VK CONSULTANCY Tamil Nadu",
+      "/sell": "Sell Your Vehicle | VK CONSULTANCY Tamil Nadu",
+      "/about": "About & Services | VK CONSULTANCY Tamil Nadu",
+      "/faq": "FAQ | VK CONSULTANCY Tamil Nadu",
+      "/contact": "Contact Us | VK CONSULTANCY Tamil Nadu",
     };
     document.title = titles[route] || titles["/"];
   }, [route]);
@@ -1540,7 +1539,7 @@ function PublicLayout({ route, navigate }) {
             className="text-xl md:text-2xl font-extrabold tracking-tight flex items-center gap-2 shrink-0"
           >
             <span className="inline-block w-3 h-3 rounded-full bg-[#F2A900]" />
-            <span>VK Enterprises</span>
+            <span>VK CONSULTANCY</span>
           </a>
 
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 text-[15px] font-medium">
@@ -1552,11 +1551,10 @@ function PublicLayout({ route, navigate }) {
                   href={item.path}
                   aria-current={isActive ? "page" : undefined}
                   onClick={(e) => handleNavClick(e, item.path)}
-                  className={`py-1 border-b-2 transition ${
-                    isActive
+                  className={`py-1 border-b-2 transition ${isActive
                       ? "text-[#F2A900] border-[#F2A900] font-bold"
                       : "border-transparent hover:text-[#F2A900]"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </a>
@@ -1613,9 +1611,8 @@ function PublicLayout({ route, navigate }) {
                   href={item.path}
                   aria-current={isActive ? "page" : undefined}
                   onClick={(e) => handleNavClick(e, item.path)}
-                  className={`px-3 py-2 rounded-lg transition ${
-                    isActive ? "bg-[#F2A900] text-[#222222] font-bold" : "hover:bg-white/10"
-                  }`}
+                  className={`px-3 py-2 rounded-lg transition ${isActive ? "bg-[#F2A900] text-[#222222] font-bold" : "hover:bg-white/10"
+                    }`}
                 >
                   {item.label}
                 </a>
@@ -1630,7 +1627,7 @@ function PublicLayout({ route, navigate }) {
       <footer className="bg-[#7B1E1E] text-[#FFF8EC] mt-10">
         <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <h3 className="text-xl font-extrabold text-[#F2A900]">VK Enterprises</h3>
+            <h3 className="text-xl font-extrabold text-[#F2A900]">VK CONSULTANCY</h3>
             <p className="mt-2 text-sm opacity-90">Founder: Vignesh Kumar</p>
             <p className="text-sm opacity-90">Tamil Nadu, India</p>
             <div className="mt-3 flex flex-wrap gap-3 text-xs">
@@ -1654,7 +1651,7 @@ function PublicLayout({ route, navigate }) {
           <div>
             <h3 className="font-bold text-[#F2A900] mb-2">Working Hours</h3>
             <p className="text-sm">Mon-Sat 9:00 AM - 7:00 PM</p>
-            <p className="text-xs opacity-75 mt-3">© {new Date().getFullYear()} VK Enterprises. All rights reserved.</p>
+            <p className="text-xs opacity-75 mt-3">© {new Date().getFullYear()} VK CONSULTANCY. All rights reserved.</p>
           </div>
         </div>
       </footer>
@@ -1754,7 +1751,7 @@ function AdminPanel({ navigate }) {
   };
 
   useEffect(() => {
-    document.title = "Admin Panel | VK Enterprises";
+    document.title = "Admin Panel | VK CONSULTANCY";
     if (token) loadAdminData(token);
   }, [token]);
 
@@ -1846,7 +1843,7 @@ function AdminPanel({ navigate }) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-[#FFF8EC]">
         <div className="card-vk max-w-md w-full p-8">
-          <h1 className="text-2xl font-extrabold text-[#7B1E1E] text-center">VK Enterprises Admin</h1>
+          <h1 className="text-2xl font-extrabold text-[#7B1E1E] text-center">VK CONSULTANCY Admin</h1>
           <p className="text-sm text-center text-[#222222]/75 mt-1">Owner Login</p>
           {loginError && (
             <div role="alert" className="mt-4 p-3 rounded-xl bg-[#7B1E1E]/10 text-[#7B1E1E] text-sm font-semibold">
@@ -1900,7 +1897,7 @@ function AdminPanel({ navigate }) {
   return (
     <div className="min-h-screen bg-[#FFF8EC]">
       <header className="bg-[#7B1E1E] text-white px-6 py-4 flex items-center justify-between">
-        <h1 className="text-xl font-extrabold">VK Enterprises — Admin Panel</h1>
+        <h1 className="text-xl font-extrabold">VK CONSULTANCY — Admin Panel</h1>
         <div className="flex items-center gap-4">
           <a
             href="/"
@@ -2073,9 +2070,8 @@ function AdminPanel({ navigate }) {
                   <td className="py-2.5 pr-4">{formatKm(v.km)}</td>
                   <td className="py-2.5 pr-4">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                        v.status === "sold" ? "bg-[#7B1E1E] text-white" : "bg-[#F2A900] text-[#222222]"
-                      }`}
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold ${v.status === "sold" ? "bg-[#7B1E1E] text-white" : "bg-[#F2A900] text-[#222222]"
+                        }`}
                     >
                       {v.status}
                     </span>
