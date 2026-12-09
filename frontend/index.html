@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VK Enterprises - Buy and Sell Second Hand Bikes and Cars in Tamil Nadu</title>
+  <meta
+    name="description"
+    content="VK Enterprises led by Vignesh Kumar is Tamil Nadu's trusted marketplace to buy and sell verified second-hand bikes, cars, scooters, and commercial vehicles at clear ₹ prices."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      --primary: #7B1E1E;
+      --accent: #F2A900;
+      --bg: #FFF8EC;
+      --text: #222222;
+      --card: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .card-vk {
+      background-color: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(123, 30, 30, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-vk:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(123, 30, 30, 0.14);
+    }
+
+    .btn-maroon {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-maroon:hover {
+      background-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-gold {
+      background-color: var(--accent);
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      background-color: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" src="/app.jsx"></script>
+</body>
+</html>
