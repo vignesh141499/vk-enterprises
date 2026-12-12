@@ -5,6 +5,15 @@ const PHONE_TEL = "tel:+918682801597";
 const WHATSAPP_URL = "https://wa.me/918682801597";
 const EMAIL_ADDRESS = "skvigneshskv@gmail.com";
 
+const API_BASE_URL = (
+  (typeof window !== "undefined" && window.__VK_CONFIG__ && window.__VK_CONFIG__.API_BASE_URL) ||
+  (typeof document !== "undefined" &&
+    document.querySelector('meta[name="vk-api-base-url"]')?.getAttribute("content")) ||
+  ""
+).replace(/\/+$/, "");
+
+const apiUrl = (path) => `${API_BASE_URL}${path}`;
+
 const MAROON_FALLBACK_SVG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -476,11 +485,11 @@ function HomePage({ t, lang, navigate, onQuickSearch }) {
   const [carouselIdx, setCarouselIdx] = useState(0);
 
   useEffect(() => {
-    fetch("/api/vehicles")
+    fetch(apiUrl("/api/vehicles"))
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => setFeatured((d.vehicles || []).slice(0, 4)))
       .catch(() => setFeatured([]));
-    fetch("/api/testimonials")
+    fetch(apiUrl("/api/testimonials"))
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => setTestimonials(d.testimonials || []))
       .catch(() => setTestimonials([]));
@@ -777,7 +786,7 @@ function VehiclesPage({ t, initialFilters }) {
 
     setLoading(true);
     setLoadError(false);
-    fetch(`/api/vehicles?${params.toString()}`)
+    fetch(apiUrl(`/api/vehicles?${params.toString()}`))
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => {
         const list = d.vehicles || [];
@@ -817,8 +826,8 @@ function VehiclesPage({ t, initialFilters }) {
               aria-selected={active}
               onClick={() => setActiveType(tab.key)}
               className={`px-4 py-2 rounded-full font-semibold text-sm md:text-base transition ${active
-                  ? "bg-[#7B1E1E] text-white shadow"
-                  : "bg-white text-[#222222] border border-[#7B1E1E]/20 hover:bg-[#F2A900] hover:text-[#222222]"
+                ? "bg-[#7B1E1E] text-white shadow"
+                : "bg-white text-[#222222] border border-[#7B1E1E]/20 hover:bg-[#F2A900] hover:text-[#222222]"
                 }`}
             >
               {tab.label}
@@ -937,7 +946,7 @@ function SellPage({ t }) {
 
     setSellLoading(true);
     try {
-      const res = await fetch("/api/sell-requests", {
+      const res = await fetch(apiUrl("/api/sell-requests"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1149,7 +1158,33 @@ function SellPage({ t }) {
   );
 }
 
-function AboutServicesPage({ t, navigate }) {
+function AboutServicesPage({ t, lang, navigate }) {
+  const [aboutData, setAboutData] = useState(null);
+  const [serviceItems, setServiceItems] = useState(null);
+
+  useEffect(() => {
+    fetch(apiUrl("/api/about"))
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => d.about && setAboutData(d.about))
+      .catch(() => { });
+    fetch(apiUrl("/api/services"))
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => Array.isArray(d.services) && setServiceItems(d.services))
+      .catch(() => { });
+  }, []);
+
+  const storyText = aboutData ? (lang === "ta" ? aboutData.storyTa : aboutData.storyEn) : t.about.story;
+  const missionText = aboutData ? (lang === "ta" ? aboutData.missionTa : aboutData.missionEn) : t.about.mission;
+  const counters = aboutData?.counters || t.about.counters;
+  const servicesList = serviceItems
+    ? serviceItems.map((item) => ({
+      icon: item.icon,
+      title: lang === "ta" ? item.title_ta : item.title_en,
+      sub: lang === "ta" ? item.sub_ta : item.sub_en,
+      desc: lang === "ta" ? item.desc_ta : item.desc_en,
+    }))
+    : t.services.items;
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-10 w-full space-y-12">
       <section>
@@ -1168,8 +1203,8 @@ function AboutServicesPage({ t, navigate }) {
               />
             </div>
             <div>
-              <p className="text-lg leading-relaxed text-[#222222]">{t.about.story}</p>
-              <p className="mt-4 font-semibold text-[#7B1E1E]">{t.about.mission}</p>
+              <p className="text-lg leading-relaxed text-[#222222]">{storyText}</p>
+              <p className="mt-4 font-semibold text-[#7B1E1E]">{missionText}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="/vehicles"
@@ -1196,7 +1231,7 @@ function AboutServicesPage({ t, navigate }) {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-            {t.about.counters.map((c, idx) => (
+            {counters.map((c, idx) => (
               <div key={idx} className="bg-[#FFF8EC] rounded-[16px] p-5 text-center border border-[#F2A900]/40">
                 <AnimatedCounter target={c.value} suffix={c.suffix} />
                 <p className="font-bold text-[#222222] mt-2 text-sm md:text-base">{c.labelTa}</p>
@@ -1212,7 +1247,7 @@ function AboutServicesPage({ t, navigate }) {
       <section>
         <SectionHeading ta={t.services.titleTa} en={t.services.titleEn} />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {t.services.items.map((item, idx) => (
+          {servicesList.map((item, idx) => (
             <div key={idx} className="card-vk p-6 flex flex-col items-center text-center">
               <div className="w-14 h-14 rounded-2xl bg-[#FFF8EC] border border-[#F2A900]/50 flex items-center justify-center mb-4">
                 <ServiceIcon name={item.icon} />
@@ -1234,7 +1269,7 @@ function FaqPage({ t, navigate }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/faqs")
+    fetch(apiUrl("/api/faqs"))
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => setFaqs(d.faqs || []))
       .catch(() => setFaqs([]))
@@ -1322,7 +1357,7 @@ function ContactPage({ t }) {
 
     setContactLoading(true);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(apiUrl("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1505,7 +1540,7 @@ function PublicLayout({ route, navigate }) {
       case "/sell":
         return <SellPage t={t} />;
       case "/about":
-        return <AboutServicesPage t={t} navigate={navigate} />;
+        return <AboutServicesPage t={t} lang={lang} navigate={navigate} />;
       case "/faq":
         return <FaqPage t={t} navigate={navigate} />;
       case "/contact":
@@ -1552,8 +1587,8 @@ function PublicLayout({ route, navigate }) {
                   aria-current={isActive ? "page" : undefined}
                   onClick={(e) => handleNavClick(e, item.path)}
                   className={`py-1 border-b-2 transition ${isActive
-                      ? "text-[#F2A900] border-[#F2A900] font-bold"
-                      : "border-transparent hover:text-[#F2A900]"
+                    ? "text-[#F2A900] border-[#F2A900] font-bold"
+                    : "border-transparent hover:text-[#F2A900]"
                     }`}
                 >
                   {item.label}
@@ -1731,9 +1766,9 @@ function AdminPanel({ navigate }) {
     setErrorMsg("");
     try {
       const [vRes, sRes, cRes] = await Promise.all([
-        fetch("/api/vehicles"),
-        fetch("/api/admin/sell-requests", { headers: { Authorization: `Bearer ${activeTok}` } }),
-        fetch("/api/admin/contacts", { headers: { Authorization: `Bearer ${activeTok}` } }),
+        fetch(apiUrl("/api/vehicles")),
+        fetch(apiUrl("/api/admin/sell-requests"), { headers: { Authorization: `Bearer ${activeTok}` } }),
+        fetch(apiUrl("/api/admin/contacts"), { headers: { Authorization: `Bearer ${activeTok}` } }),
       ]);
       if (sRes.status === 401 || cRes.status === 401) {
         localStorage.removeItem("vk_admin_token");
@@ -1759,7 +1794,7 @@ function AdminPanel({ navigate }) {
     e.preventDefault();
     setLoginError("");
     try {
-      const res = await fetch("/api/admin/login", {
+      const res = await fetch(apiUrl("/api/admin/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
@@ -1788,7 +1823,7 @@ function AdminPanel({ navigate }) {
         price: Number(form.price),
         km: Number(form.km),
       };
-      const url = editingId ? `/api/admin/vehicles/${editingId}` : "/api/admin/vehicles";
+      const url = apiUrl(editingId ? `/api/admin/vehicles/${editingId}` : "/api/admin/vehicles");
       const method = editingId ? "PUT" : "POST";
       const res = await fetch(url, { method, headers: authHeaders(), body: JSON.stringify(payload) });
       if (!res.ok) {
@@ -1809,7 +1844,7 @@ function AdminPanel({ navigate }) {
     setErrorMsg("");
     setStatusMsg("");
     try {
-      const res = await fetch(`/api/admin/vehicles/${deleteTarget.id}`, {
+      const res = await fetch(apiUrl(`/api/admin/vehicles/${deleteTarget.id}`), {
         method: "DELETE",
         headers: authHeaders(),
       });
@@ -1827,7 +1862,7 @@ function AdminPanel({ navigate }) {
     setErrorMsg("");
     const nextStatus = v.status === "sold" ? "available" : "sold";
     try {
-      const res = await fetch(`/api/admin/vehicles/${v.id}/sold`, {
+      const res = await fetch(apiUrl(`/api/admin/vehicles/${v.id}/sold`), {
         method: "PATCH",
         headers: authHeaders(),
         body: JSON.stringify({ status: nextStatus }),

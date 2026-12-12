@@ -3,8 +3,14 @@
 .env.*
 backend/.env
 backend/.env.*
+node-backend/.env
+node-backend/.env.*
+frontend/.env
+frontend/.env.*
 !.env.example
 !backend/.env.example
+!node-backend/.env.example
+!frontend/.env.example
 
 # Python caches and build artifacts
 __pycache__/
@@ -21,6 +27,7 @@ ENV/
 
 # Local database / runtime data
 backend/data/db.json
+node-backend/data/db.json
 *.db
 *.sqlite
 *.sqlite3
