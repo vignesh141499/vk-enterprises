@@ -1,5 +1,8 @@
 const crypto = require("crypto");
 const { readStore, writeStore } = require("../data/store");
+const supabase = require("../supabaseClient");
+
+const inFlightContacts = new Set();
 
 function listTestimonials(_req, res) {
   const store = readStore();
@@ -23,16 +26,37 @@ function createSellRequest(req, res) {
   res.status(201).json({ ok: true, id: record.id });
 }
 
-function createContact(req, res) {
-  const store = readStore();
-  const record = {
-    id: crypto.randomUUID(),
-    ...req.validatedBody,
-    created_at: new Date().toISOString(),
-  };
-  store.contacts.push(record);
-  writeStore(store);
-  res.status(201).json({ ok: true, id: record.id });
+async function createContact(req, res) {
+  const { name, phone, email, message } = req.validatedBody;
+  const dedupeKey = crypto
+    .createHash("sha256")
+    .update(`${email.toLowerCase()}|${phone}|${message}`)
+    .digest("hex");
+
+  if (inFlightContacts.has(dedupeKey)) {
+    return res.status(409).json({ ok: false, detail: "Enquiry submission already in progress." });
+  }
+
+  inFlightContacts.add(dedupeKey);
+  try {
+    const { data, error } = await supabase
+      .from("contacts")
+      .insert([{ name, phone, email, message }])
+      .select("id")
+      .single();
+
+    if (error || !data || !data.id) {
+      console.error("Supabase contact insert failed:", error ? error.message : "No record ID returned");
+      return res.status(500).json({ ok: false, detail: "Failed to save contact enquiry." });
+    }
+
+    return res.status(201).json({ ok: true, id: data.id });
+  } catch (err) {
+    console.error("Unexpected contact submission error:", err.message);
+    return res.status(500).json({ ok: false, detail: "Failed to save contact enquiry." });
+  } finally {
+    inFlightContacts.delete(dedupeKey);
+  }
 }
 
 module.exports = {
