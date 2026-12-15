@@ -2,6 +2,7 @@ const { ADMIN_USERNAME, ADMIN_PASSWORD } = require("../config/env");
 const { readStore } = require("../data/store");
 const { ensureAdminConfigured, safeEqual, signToken } = require("../middleware/auth");
 const supabase = require("../supabaseClient");
+const { logSupabaseError } = require("../utils/logSupabaseError");
 
 function adminLogin(req, res) {
   if (!ensureAdminConfigured(res)) return;
@@ -34,13 +35,13 @@ async function listContacts(_req, res) {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Supabase contacts query failed:", error.message);
+      logSupabaseError("Supabase contacts query failed", error);
       return res.status(500).json({ ok: false, detail: "Failed to retrieve contact messages." });
     }
 
     return res.status(200).json({ ok: true, contacts: data || [] });
   } catch (err) {
-    console.error("Unexpected error retrieving contacts:", err.message);
+    logSupabaseError("Unexpected error retrieving contacts", err);
     return res.status(500).json({ ok: false, detail: "Failed to retrieve contact messages." });
   }
 }

@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const { readStore, writeStore } = require("../data/store");
 const supabase = require("../supabaseClient");
+const { logSupabaseError } = require("../utils/logSupabaseError");
 
 const inFlightContacts = new Set();
 
@@ -46,13 +47,13 @@ async function createContact(req, res) {
       .single();
 
     if (error || !data || !data.id) {
-      console.error("Supabase contact insert failed:", error ? error.message : "No record ID returned");
+      logSupabaseError("Supabase contact insert failed", error || new Error("No record ID returned"));
       return res.status(500).json({ ok: false, detail: "Failed to save contact enquiry." });
     }
 
     return res.status(201).json({ ok: true, id: data.id });
   } catch (err) {
-    console.error("Unexpected contact submission error:", err.message);
+    logSupabaseError("Unexpected contact submission error", err);
     return res.status(500).json({ ok: false, detail: "Failed to save contact enquiry." });
   } finally {
     inFlightContacts.delete(dedupeKey);
